@@ -1,0 +1,41 @@
+<div class="card">
+    <div class="card-body">
+
+        <form [formGroup]="doctorForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-group mb-3">
+                <label>Name</label>
+                <input type="text" class="form-control" formControlName="name" placeholder="Enter doctor name">
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Specialization</label>
+                <input type="text" class="form-control" formControlName="specialization"
+                    placeholder="Enter specialization">
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Hospital</label>
+                <input type="text" class="form-control" formControlName="hospital" placeholder="Enter hospital name">
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Email</label>
+                <input type="email" class="form-control" formControlName="email" placeholder="Enter email">
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Phone</label>
+                <input type="text" class="form-control" formControlName="phone" placeholder="Enter phone number">
+            </div>
+
+            <button *ngIf="!isInEdit" type="submit" class="btn btn-primary w-100">
+                Submit
+            </button>
+            <button *ngIf="isInEdit" type="button" class="btn btn-secondary w-100" (click)="onUpdate()">
+                Update
+            </button>
+        </form>
+
+    </div>
+</div>
